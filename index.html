@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>SIZE CHART.</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <p class="eyebrow">CENTIMETERS TO INCHES</p>
+    <h1>SIZE CHART.</h1>
+  </header>
+  <main class="workspace">
+    <section class="panel" aria-labelledby="input-heading">
+      <div class="section-heading">
+        <p class="eyebrow">01 / INPUT</p>
+        <h2 id="input-heading">Measurements</h2>
+      </div>
+
+      <section class="group" aria-labelledby="presets-heading">
+        <h3 id="presets-heading">Presets</h3>
+        <div class="preset-row">
+          <select id="preset" aria-label="Preset"></select>
+          <button id="load-preset" type="button">Load</button>
+        </div>
+        <details id="preset-tools">
+          <summary>Manage presets</summary>
+          <form id="save-preset" class="inline-form">
+            <input id="preset-name" aria-label="New preset name" placeholder="Preset name" maxlength="60" required>
+            <button>Save New</button>
+          </form>
+          <div class="actions">
+            <button id="update-preset" type="button">Update Selected</button>
+            <button id="delete-preset" type="button">Delete Selected</button>
+          </div>
+          <p id="preset-message" class="feedback" role="status"></p>
+        </details>
+      </section>
+
+      <section class="group" aria-labelledby="sizes-heading">
+        <h3 id="sizes-heading">Sizes</h3>
+        <div id="sizes" class="chips"></div>
+        <form id="add-size" class="inline-form">
+          <input aria-label="Custom size" placeholder="Custom size" maxlength="40" required>
+          <button>Add Size</button>
+        </form>
+        <p id="size-message" class="feedback" role="status"></p>
+      </section>
+
+      <section class="group" aria-labelledby="types-heading">
+        <h3 id="types-heading">Measurement types</h3>
+        <div id="measurements" class="chips"></div>
+        <form id="add-measurement" class="inline-form">
+          <input aria-label="Custom measurement" placeholder="Custom measurement" maxlength="40" required>
+          <button>Add Type</button>
+        </form>
+        <p id="measurement-message" class="feedback" role="status"></p>
+        <details id="order-tools">
+          <summary>Measurement order</summary>
+          <ol id="order" class="order"></ol>
+        </details>
+      </section>
+
+      <section class="group" aria-labelledby="table-heading">
+        <div class="group-heading">
+          <h3 id="table-heading">Measurement table</h3>
+          <span class="unit">CM</span>
+        </div>
+        <p class="help" id="table-help">Paste cells from a spreadsheet. Use ×2 to convert a flat measurement to circumference.</p>
+        <div id="table-wrap" class="table-wrap" role="region" aria-label="Measurement table" aria-describedby="table-help"></div>
+        <p id="table-message" class="feedback" role="status"></p>
+      </section>
+
+      <fieldset class="group rounding">
+        <legend>Rounding</legend>
+        <div class="chips">
+          <label><input type="radio" name="rounding" value="whole"><span>Whole inch</span></label>
+          <label><input type="radio" name="rounding" value="half"><span>Half inch</span></label>
+          <label><input type="radio" name="rounding" value="decimal"><span>One decimal</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="panel output-panel" aria-labelledby="output-heading">
+      <div class="section-heading">
+        <p class="eyebrow">02 / OUTPUT</p>
+        <h2 id="output-heading">Size Chart</h2>
+      </div>
+      <div class="output-heading">
+        <label for="output">Output text</label>
+        <span id="mode" class="mode" role="status"></span>
+      </div>
+      <textarea id="output" dir="auto" spellcheck="false" aria-describedby="output-status"></textarea>
+      <p id="output-status" class="help output-status" role="status"></p>
+      <div class="output-actions">
+        <button id="copy" class="primary" type="button">Copy Size Chart</button>
+        <button id="regenerate" type="button">Regenerate Output</button>
+      </div>
+      <p id="copy-message" class="feedback" role="status"></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <p id="storage-status" class="help" role="status">Changes are saved on this device.</p>
+    <div class="actions">
+      <button id="clear" type="button">Clear Data</button>
+      <button id="reset" type="button">Reset All</button>
+    </div>
+  </footer>
+</body>
+</html>
